@@ -1,0 +1,37 @@
+plugins {
+    id 'java'
+    id 'application'
+    id 'io.micronaut.application' version '4.2.1'
+    id 'com.github.johnrengelman.shadow' version '8.1.1'
+}
+
+version = '0.1.0'
+group = 'com.api2spec'
+
+repositories {
+    mavenCentral()
+}
+
+dependencies {
+    annotationProcessor 'io.micronaut:micronaut-http-validation'
+    annotationProcessor 'io.micronaut.serde:micronaut-serde-processor'
+
+    implementation 'io.micronaut:micronaut-http-server-netty'
+    implementation 'io.micronaut.serde:micronaut-serde-jackson'
+
+    runtimeOnly 'ch.qos.logback:logback-classic'
+}
+
+application {
+    mainClass.set('com.api2spec.fixture.Application')
+}
+
+java {
+    sourceCompatibility = JavaVersion.VERSION_21
+    targetCompatibility = JavaVersion.VERSION_21
+}
+
+micronaut {
+    runtime 'netty'
+    testRuntime 'junit5'
+}
