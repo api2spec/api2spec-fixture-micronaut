@@ -1,9 +1,13 @@
 package com.api2spec.fixture.controller;
 
 import io.micronaut.http.HttpResponse;
-import io.micronaut.http.annotation.*;
+import io.micronaut.http.annotation.Body;
+import io.micronaut.http.annotation.Controller;
+import io.micronaut.http.annotation.Delete;
+import io.micronaut.http.annotation.Get;
+import io.micronaut.http.annotation.Post;
+import io.micronaut.http.annotation.Put;
 import com.api2spec.fixture.model.User;
-import com.api2spec.fixture.model.Post;
 import java.util.List;
 
 @Controller("/users")
@@ -38,7 +42,7 @@ public class UserController {
     }
 
     @Get("/{userId}/posts")
-    public List<Post> userPosts(int userId) {
-        return List.of(new Post(1, userId, "User Post", "Content"));
+    public List<com.api2spec.fixture.model.Post> userPosts(int userId) {
+        return List.of(new com.api2spec.fixture.model.Post(1, userId, "User Post", "Content"));
     }
 }
